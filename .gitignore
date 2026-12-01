@@ -1,0 +1,14 @@
+# Virtual environments (rebuild with: python3 -m venv venv && pip install "fastapi[standard]")
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# macOS / editor clutter
+.DS_Store
+.vscode/
+
+# Secrets
+.env

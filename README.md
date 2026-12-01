@@ -20,6 +20,7 @@ Then open **http://127.0.0.1:8001/docs** to try every endpoint in the browser.
 | GET | `/filter?city=&gender=&min_age=&max_age=` | filter patients (all optional) |
 | POST | `/create` | add a patient (400 if the id exists) |
 | PUT | `/edit/{patient_id}` | change any fields of a patient (404 if not found) |
+| DELETE | `/delete/{patient_id}` | remove a patient (404 if not found) |
 
 Example body for `POST /create`:
 ```json

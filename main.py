@@ -160,3 +160,17 @@ def update_patient(
     data[patient_id] = updated.model_dump(exclude={"id"})
     save_data(data)
     return {"message": "Patient updated successfully", "patient": data[patient_id]}
+
+
+@app.delete("/delete/{patient_id}")
+def delete_patient(
+    patient_id: str = Path(..., description="Id of the patient to delete", examples=["P001"]),
+):
+    """Remove a patient permanently from patients.json."""
+    data = load_data()
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail="Patient not found")
+
+    deleted = data.pop(patient_id)   # pop removes the key AND gives back its value
+    save_data(data)
+    return {"message": f"Patient {patient_id} deleted successfully", "patient": deleted}
